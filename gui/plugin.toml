@@ -1,0 +1,26 @@
+id = "session-time"
+name = "Session time"
+version = "0.5.0"
+contract = "1.22"
+description = "The session's timings on one line, above its composer or at the bottom of the window: started, last user message, thought, reply and the turn's stopwatch"
+entry = "init.js"
+authors = ["LazyGatto", "Ran Sagy"]
+homepage = "https://github.com/LazyGatto/opencode-session-time"
+license = "MIT"
+
+# Whether the line shows clock times or ages.
+[[stores]]
+name = "view"
+scope = "global"
+
+# Where the line shows: "composer", "bottom" or "both".
+[[stores]]
+name = "placement"
+scope = "global"
+
+[[settings_search]]
+id = "placement"
+page = "plugins"
+title = "Where session timings show"
+description = "Above the composer, in a strip at the bottom of the window, or both"
+keywords = "session time timings stopwatch composer bottom strip status"

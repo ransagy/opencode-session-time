@@ -21,7 +21,8 @@ stopwatch in the prompt footer, a `Session`/`Last answer` sidebar block, and a
 > input, last model thought and last model reply timings, turn stopwatch, API backfill,
 > durable persistence and throttled live refresh.
 
-Small TUI plugin built on the official [`@opencode/plugin/tui`](https://opencode.ai/v2/docs/build/plugins/cli/) API.
+Small TUI plugin built on the official [`@opencode/plugin/tui`](https://opencode.ai/v2/docs/build/plugins/cli/) API,
+with an experimental [OpenCode Desktop](#opencode-desktop-experimental) part in `gui/`.
 
 ## What you get
 
@@ -73,9 +74,34 @@ the per-message footer**, and no settings option for it either. Inline per-messa
 timestamps would need an upstream `message.footer` slot. Until then, the sidebar block
 is the closest native place.
 
+## OpenCode Desktop (experimental)
+
+OpenCode Desktop's side panel shows plugins as tabs, one at a time, so timings there would be
+hidden whenever another tab is selected. The `gui/` folder keeps the same timings visible on
+one line instead, above the composer or in a strip at the bottom of the window:
+
+```text
+Started 16:27:31  User 17:43:12  Thought ×2 17:43:20 · 2.1s  Reply 17:44:02 · 8.4s     ⏱ 03:12
+```
+
+- `Started`, `User`, `Thought` and `Reply` mean what they do in the sidebar. A value with
+  nothing behind it yet is left out.
+- The stopwatch on the right counts the current turn while it runs and keeps its length once
+  it ends; `00:00` means a message waits for its first step.
+- Times read as the TUI writes them: 24-hour local time, with the date for another day
+  (`23.10, 16:27:31`). Click the line to switch to ages (`just now`, `3m ago`, `2h ago`,
+  `5d ago`), which change at most once a minute, and back; the choice is kept.
+- **Settings › Plugins › Where session timings show** puts the line above the composer (the
+  default), right-aligned in a strip at the bottom of the window, or both. The palette's
+  **Session time: Move the timings** steps through the three.
+- It reads the session's newest messages when Desktop says they changed, and keeps only what
+  the line needs. A session's first read takes up to 50 steps; later ones, the newest few.
+- It needs no permissions: it only reads from the server. It uses Desktop's plugin contract
+  1.22 (OpenCode 2.6).
+
 ## Install
 
-TUI-only reactive plugin. **Cached installs (`npm`, `github:…`) freeze interactive
+The TUI part is reactive. **Cached installs (`npm`, `github:…`) freeze interactive
 updates** (see the warning above, [anomalyco/opencode#39986](https://github.com/anomalyco/opencode/issues/39986)):
 they load and render, but collapse/click/live refresh don't work. **The working install
 is a local clone referenced by an absolute path.** Switch to npm/`github:` once the
@@ -88,14 +114,23 @@ git clone https://github.com/LazyGatto/opencode-session-time.git \
   ~/opencode-plugins/opencode-session-time
 ```
 
+For the TUI and OpenCode Desktop, list the clone in OpenCode's global config:
+
 ```jsonc
-// ~/.config/opencode/cli.json
+// ~/.config/opencode/opencode.json
 {
   "plugins": ["/absolute/path/to/opencode-session-time"]
 }
 ```
 
-Restart the TUI after installing.
+OpenCode lists it with both parts: the TUI loads its part from this entry, and Desktop reads
+plugin parts only from this global file. Restart the TUI. In Desktop, restart it and allow
+**Session time** when it asks; it asks again whenever the files in `gui/` change, such as
+after a `git pull`. Turn it off under **Settings › Extensions › Plugins**.
+
+For the TUI only, list the clone in `~/.config/opencode/cli.json` instead. An existing
+`cli.json` entry can stay next to the `opencode.json` one: the TUI runs the `cli.json`
+entry, with its options.
 
 ### Not for now: npm / `github:` (load, but reactivity is frozen)
 
@@ -107,6 +142,28 @@ opencode plugin add github:LazyGatto/opencode-session-time
 
 These install and load the plugin, but interactive updates stay frozen until
 [anomalyco/opencode#39986](https://github.com/anomalyco/opencode/issues/39986) is fixed.
+As the package has a Desktop part, `opencode plugin add` lists it in the global
+`opencode.json`.
+
+### Desktop part only
+
+To try the Desktop part on its own, copy or link the clone's `gui/` folder into Desktop's
+plugin folder as `session-time`, instead of the `opencode.json` entry (not as well: both
+are the same plugin).
+
+| OS | Folder |
+| --- | --- |
+| Windows | `%APPDATA%\rune-opencode\plugins\session-time\` |
+| macOS | `~/Library/Application Support/rune-opencode/plugins/session-time/` |
+| Linux | `rune-opencode/plugins/session-time/` in the XDG data folder (usually `~/.local/share`) |
+
+```powershell
+# Windows, from the clone: a link keeps it in step with `git pull`
+New-Item -ItemType Junction -Path "$env:APPDATA\rune-opencode\plugins\session-time" -Target "$PWD\gui"
+```
+
+Then open **Settings › Extensions › Plugins** (or restart Desktop) and allow
+**Session time**.
 
 ## Notes
 

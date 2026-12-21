@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+- OpenCode Desktop (experimental, `gui/`): the sidebar's timings on one line, above the
+  composer, in a strip at the bottom of the window, or both (a setting, and a palette
+  command that steps through them): `Started`, `User`, `Thought ×N · total`,
+  `Reply · duration`, and the turn stopwatch on the right. Times are 24-hour local clock
+  times as in the TUI; click the line to switch to minute-granular ages and back (kept).
+  It reads the session's newest messages only when Desktop reports a change, keeps a few
+  facts per step, and needs no permissions. The package exports it as `./gui-experimental`:
+  list the clone in the global `opencode.json` for both parts (see the README).
+
 ## 0.5.0 — 2026-11-23
 
 - Sidebar timestamps toggle: click any timestamp row (`Started`, `User`, `Thought`, `Reply`)

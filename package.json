@@ -1,7 +1,7 @@
 {
   "name": "opencode-session-time",
   "version": "0.5.0",
-  "description": "OpenCode V2 TUI plugin: current-turn stopwatch, Session Timings sidebar, and a searchable /time timeline popup with per-turn details.",
+  "description": "OpenCode V2 TUI plugin: current-turn stopwatch, Session Timings sidebar, and a searchable /time timeline popup with per-turn details; plus an experimental OpenCode Desktop timings line.",
   "author": "LazyGatto",
   "contributors": [
     "Ran Sagy (https://github.com/ransagy)"
@@ -12,12 +12,14 @@
   },
   "type": "module",
   "exports": {
-    "./tui": "./src/tui.tsx"
+    "./tui": "./src/tui.tsx",
+    "./gui-experimental": "./gui/plugin.toml"
   },
   "keywords": [
     "opencode",
     "opencode-plugin",
     "tui",
+    "desktop",
     "timestamp",
     "session"
   ],
